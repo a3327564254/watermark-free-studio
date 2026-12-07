@@ -6,3 +6,6 @@ out/
 .env
 .env.local
 .DS_Store
+
+# Windows 保留名残留文件，git 无法 stat
+CON
