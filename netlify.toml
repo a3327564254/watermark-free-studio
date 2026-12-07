@@ -1,0 +1,17 @@
+[build]
+  command = "pnpm build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Netlify 检测到 Next.js 会自动挂 Next.js Runtime，
+# 这里显式声明一次，避免它没识别出来时退化成纯静态托管（那样 API 路由会 404）
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+
+# /api/stream 是流式转发，别让它走静态缓存
+[[headers]]
+  for = "/api/*"
+  [headers.values]
+    Cache-Control = "no-store"

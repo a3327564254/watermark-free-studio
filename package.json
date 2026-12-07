@@ -16,6 +16,7 @@
     "zod": "3.24.1"
   },
   "devDependencies": {
+    "@netlify/plugin-nextjs": "^5.16.10",
     "@tailwindcss/postcss": "4.1.13",
     "@types/node": "22.10.5",
     "@types/react": "19.0.7",
