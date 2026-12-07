@@ -1,0 +1,332 @@
+@import "tailwindcss";
+
+/* class 驱动的暗色变体，只给少数无法用变量的地方（平台色、成功态）用 */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* 亮暗双主题：语义色全部走 CSS 变量，切换时只换变量值，
+   组件类名一律用 text-ink / bg-card / border-hair 这种语义类。
+   @theme inline 让工具类直接输出 var(--xxx)，所以 .dark 覆盖能立即生效。 */
+@theme inline {
+  --font-sans: "Noto Sans SC", -apple-system, BlinkMacSystemFont, "SF Pro Text",
+    "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Hiragino Sans GB",
+    "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-muted-2: var(--muted-2);
+  --color-hair: var(--hair);
+  --color-hair-strong: var(--hair-strong);
+  --color-card: var(--card);
+  --color-inset: var(--inset);
+  --color-fill: var(--fill);
+  --color-fill-hover: var(--fill-hover);
+  --color-canvas: var(--canvas);
+  --color-nav: var(--nav);
+  --color-brand: var(--brand);
+  --color-brand-dark: var(--brand-dark);
+}
+
+/* ── 亮色（默认）：苹果官网白底体系 ── */
+:root {
+  --ink: #1d1d1f;
+  --muted: #6e6e73;
+  --muted-2: #86868b;
+  --hair: rgba(0, 0, 0, 0.1);
+  --hair-strong: rgba(0, 0, 0, 0.22);
+  --card: #ffffff;
+  --inset: #f5f5f7;
+  --fill: rgba(0, 0, 0, 0.06);
+  --fill-hover: rgba(0, 0, 0, 0.1);
+  --canvas: #ffffff;
+  --nav: rgba(255, 255, 255, 0.78);
+  --glow-1: rgba(110, 86, 248, 0.16);
+  --glow-2: rgba(0, 198, 255, 0.14);
+  --brand: #0071e3;
+  --brand-dark: #0066cc;
+  --btn-bg: #1d1d1f;
+  --btn-bg-hover: #000000;
+  --btn-fg: #ffffff;
+
+  color-scheme: light;
+}
+
+/* ── 暗色：苹果 Pro 产品页体系 ── */
+.dark {
+  --ink: #f5f5f7;
+  --muted: #86868b;
+  --muted-2: #6e6e73;
+  --hair: rgba(255, 255, 255, 0.1);
+  --hair-strong: rgba(255, 255, 255, 0.26);
+  --card: #1c1c1e;
+  --inset: #141416;
+  --fill: rgba(255, 255, 255, 0.08);
+  --fill-hover: rgba(255, 255, 255, 0.14);
+  --canvas: #07070a;
+  --nav: rgba(7, 7, 10, 0.7);
+  --glow-1: rgba(110, 86, 248, 0.34);
+  --glow-2: rgba(0, 198, 255, 0.26);
+  --brand: #0a84ff;
+  --brand-dark: #0a84ff;
+  --btn-bg: #f5f5f7;
+  --btn-bg-hover: #ffffff;
+  --btn-fg: #08080c;
+
+  color-scheme: dark;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+html,
+body {
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+  text-rendering: optimizeLegibility;
+  transition: background-color 0.25s ease;
+}
+
+body {
+  min-height: 100svh;
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+  overscroll-behavior-y: none;
+}
+
+::selection {
+  background: rgba(0, 113, 227, 0.24);
+}
+
+/* 苹果的标题字距：字号越大收得越紧 */
+.tight {
+  letter-spacing: -0.015em;
+}
+.tight-lg {
+  letter-spacing: -0.03em;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-rise {
+  animation: fade-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--fill) 0%,
+    var(--fill-hover) 50%,
+    var(--fill) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s linear infinite;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--hair-strong) transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--hair-strong);
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ── 渐变描边：卡边缘一圈低饱和光，Awwwards 那批站的标配 ── */
+.grad-edge {
+  position: relative;
+}
+.grad-edge::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    150deg,
+    var(--glow-1),
+    transparent 38%,
+    transparent 62%,
+    var(--glow-2)
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* ── 首屏光晕 ── */
+.hero-glow {
+  position: absolute;
+  inset-inline: -20%;
+  top: -320px;
+  height: 620px;
+  background:
+    radial-gradient(42% 60% at 34% 52%, var(--glow-1), transparent 70%),
+    radial-gradient(40% 58% at 66% 40%, var(--glow-2), transparent 72%);
+  filter: blur(74px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Toast ── */
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.toast-in {
+  animation: toast-in 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* ── 气泡弹出 ── */
+@keyframes pop-bubble {
+  from {
+    opacity: 0;
+    transform: translateY(-5px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.pop-bubble {
+  animation: pop-bubble 0.16s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* ── 输入卡聚焦：一圈缓慢转动的蓝色光带（AI 输入框那套） ── */
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+.prompt-glow {
+  position: relative;
+}
+.prompt-glow::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 19px;
+  padding: 1px;
+  background: conic-gradient(
+    from var(--angle),
+    transparent 0 55%,
+    var(--brand) 78%,
+    transparent 100%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+.prompt-glow:focus-within::before {
+  opacity: 1;
+  animation: spin-angle 3.6s linear infinite;
+}
+@keyframes spin-angle {
+  to {
+    --angle: 360deg;
+  }
+}
+
+/* ── Bento 卡：鼠标跟随光斑 + 悬停抬起 ── */
+.bento-card {
+  transition:
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+  will-change: transform;
+}
+.bento-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    280px circle at var(--mx, 50%) var(--my, 0%),
+    rgba(0, 113, 227, 0.14),
+    transparent 64%
+  );
+  opacity: 0;
+  transition: opacity 0.28s ease;
+  pointer-events: none;
+}
+.dark .bento-card::before {
+  background: radial-gradient(
+    300px circle at var(--mx, 50%) var(--my, 0%),
+    rgba(10, 132, 255, 0.2),
+    transparent 66%
+  );
+}
+@media (hover: hover) {
+  .bento-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--hair-strong);
+    box-shadow: 0 14px 40px -22px rgba(0, 0, 0, 0.35);
+  }
+  .bento-card:hover::before {
+    opacity: 1;
+  }
+}
+
+/* ── LeiBox 立体按压按钮（tactile-push-button）接入修正 ──
+   引擎把宿主 div 的高度写死成缩放后的像素值，非 responsive 模式下会变成
+   0.1 倍画布，按钮缩成一个小点。这里把外层容器强制放回内容高度。 */
+.leibox-btn > div[data-motion-surface] {
+  height: auto !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+}
